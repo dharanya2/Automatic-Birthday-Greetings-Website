@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Generator | Automatic Greeting Card</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/templates.css">
+    <style>
+        .generator-container {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            /* Match glass-card */
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            color: #fff;
+        }
+
+        .preview-area {
+            flex: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1e1e1e;
+            /* Dark background */
+            border-radius: 15px;
+            padding: 2rem;
+            min-height: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-preview {
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 3/2;
+            /* Standard card ratio */
+            background: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .template-option {
+            cursor: pointer;
+            border: 2px solid transparent;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .template-option.selected {
+            border-color: #6e8efb;
+        }
+
+        .template-option img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glass-container">
+        <nav>
+            <div class="logo">Greeting Gen</div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </nav>
+
+        <div class="generator-container">
+            <div class="controls">
+                <h2>Customize Your Card</h2>
+                <form id="generatorForm">
+                    <div class="form-group">
+                        <label for="occasionSelect">Select Occasion</label>
+                        <select id="occasionSelect" required>
+                            <option value="">Loading occasions...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Template</label>
+                        <div id="templateList" class="template-list">
+                            <!-- Templates injected here -->
+                            <p>Select an occasion first</p>
+                        </div>
+                        <input type="hidden" id="selectedTemplateId" name="template_id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderName">Sender Name</label>
+                        <input type="text" id="senderName" name="sender_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="receiverName">Receiver Name</label>
+                        <input type="text" id="receiverName" name="receiver_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Custom Message</label>
+                        <textarea id="message" name="message" rows="4" required>Wishing you a wonderful day!</textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Save Card</button>
+                    <button type="button" id="downloadBtn" class="btn"
+                        style="background: #28a745; margin-top: 10px;">Download Image</button>
+                </form>
+            </div>
+
+            <div class="preview-area">
+                <div id="cardPreview" class="card-preview">
+                    <p>Select a template to preview</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/generator.js"></script>
+</body>
+
+</html>

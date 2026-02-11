@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Template | Greeting Gen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-split {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-split>div {
+            flex: 1;
+        }
+
+        textarea.code-input {
+            font-family: monospace;
+            min-height: 150px;
+            background: #222;
+            color: #0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Greeting Gen</div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+        </nav>
+
+        <div class="glass-card">
+            <h2>Add Custom Template</h2>
+            <form id="addTemplateForm">
+                <div class="input-group">
+                    <label for="occasionSelect">Occasion</label>
+                    <select id="occasionSelect" name="occasion_id" required>
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="templateName">Template Name</label>
+                    <input type="text" id="templateName" name="name" required placeholder="e.g. Vintage Floral">
+                </div>
+
+                <div class="input-group">
+                    <label for="imageUrl">Preview Image URL (Optional)</label>
+                    <input type="text" id="imageUrl" name="image_url" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-split">
+                    <div class="input-group">
+                        <label for="cssStyles">CSS Styles (Inline Format)</label>
+                        <textarea id="cssStyles" name="css_styles" class="code-input" required
+                            placeholder="background: #fff; color: #000; padding: 20px;"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="htmlStructure">HTML Structure</label>
+                        <textarea id="htmlStructure" name="html_structure" class="code-input" required
+                            placeholder="<div class='content'><h1>Happy Birthday {{receiver_name}}!</h1><p>{{message}}</p></div>"></textarea>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Live Preview</label>
+                    <div id="previewBox" class="template-preview-box">
+                        <p>Preview will appear here...</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Save New Template</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load Occasions
+            const occasionSelect = document.getElementById('occasionSelect');
+            try {
+                const response = await fetch(`${API_URL}/occasions`);
+                const occasions = await response.json();
+                occasionSelect.innerHTML = '<option value="">Select Occasion</option>';
+                occasions.forEach(occ => {
+                    const option = document.createElement('option');
+                    option.value = occ.id;
+                    option.textContent = occ.name;
+                    occasionSelect.appendChild(option);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+
+            // Preview Logic
+            const cssInput = document.getElementById('cssStyles');
+            const htmlInput = document.getElementById('htmlStructure');
+            const preview = document.getElementById('previewBox');
+
+            function updatePreview() {
+                preview.style = cssInput.value;
+                let html = htmlInput.value;
+                // Dummy data for preview
+                html = html.replace(/{{sender_name}}/g, 'John');
+                html = html.replace(/{{receiver_name}}/g, 'Jane');
+                html = html.replace(/{{message}}/g, 'Sample message text here.');
+                preview.innerHTML = html;
+            }
+
+            cssInput.addEventListener('input', updatePreview);
+            htmlInput.addEventListener('input', updatePreview);
+
+            // Submit
+            document.getElementById('addTemplateForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const res = await fetch(`${API_URL}/templates`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+
+                    if (res.ok) {
+                        alert('Template added successfully!');
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        alert('Error adding template');
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

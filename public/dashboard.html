@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wisher - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/templates.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="dashboard-header glass-card">
+            <h2>🎉 Dashboard</h2>
+            <button id="logout-btn" class="btn btn-small" style="background: #e74c3c; width: auto;">Logout</button>
+        </header>
+
+        <section class="glass-card" style="margin-top: 20px; text-align: center;">
+            <h3>Create a New Greeting Card</h3>
+            <p>Select from various occasions like Birthday, Wedding, Valentine's Day, and more!</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <a href="generator.html" class="btn"
+                    style="display: inline-block; margin-top: 10px; text-decoration: none; width: auto;">Start
+                    Designing</a>
+                <a href="add_template.html" class="btn"
+                    style="display: inline-block; margin-top: 10px; text-decoration: none; width: auto; background: linear-gradient(90deg, #ff9966, #ff5e62);">Add
+                    Custom Template</a>
+            </div>
+        </section>
+
+        <section class="glass-card" style="margin-top: 20px;">
+            <h3>Your Generated Cards</h3>
+            <div id="cards-history" class="cards-grid">
+                <p>Loading history...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="birthday-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Add Birthday</h2>
+            <form id="birthday-form">
+                <input type="hidden" id="birthday-id">
+                <div class="input-group">
+                    <label for="b-name">Name</label>
+                    <input type="text" id="b-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="b-date">Date of Birth</label>
+                    <input type="date" id="b-date" required>
+                </div>
+                <div class="input-group">
+                    <label for="b-relation">Relationship</label>
+                    <input type="text" id="b-relation" placeholder="e.g. Friend, Brother">
+                </div>
+                <div class="input-group">
+                    <label for="b-message">Message Template</label>
+                    <textarea id="b-message" placeholder="Happy Birthday! Have a great day!" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
